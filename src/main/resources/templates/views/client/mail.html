@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <title>Sanctuary心理评估</title>
+  <meta name="renderer" content="webkit">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=0">
+  <link rel="stylesheet" href="../layuiadmin/layui/css/layui.css" th:href="@{/layuiadmin/layui/css/layui.css}"
+        media="all">
+  <link rel="stylesheet" href="../layuiadmin/style/admin.css" th:href="@{/layuiadmin/style/admin.css}" media="all">
+  <link rel="stylesheet" href="../layuiadmin/style/login.css" th:href="@{/layuiadmin/style/login.css}" media="all">
+</head>
+<body>
+
+<div class="layadmin-user-login layadmin-user-display-show" id="LAY-user-login" style="">
+  <div class="layadmin-user-login-main">
+    <div class="logbox-right fr">
+      <div class="title">重置密码</div>
+      <div class="layui-form-item">
+        <input type="text" class="form-control-reset-pss" id="loginNameReset" placeholder="邮箱">
+      </div>
+      <div class="layui-form-item">
+        <input type="text" class="form-control-reset-pss" id="verificationCode" placeholder="验证码">
+        <span class="js-reset-captcha  btn-captcha" id="btn-captcha">获取验证码</span>
+      </div>
+      <div class="layui-form-item">
+        <input type="password" class="form-control-reset-pss" id="newLoginPwd" placeholder="新密码">
+      </div>
+      <div class="layui-form-item">
+        <input type="password" class="form-control-reset-pss" id="confirmloginPwd" placeholder="确认新密码">
+      </div>
+      <div class="logbtn"><button type="button" class="fl btn" id="loginIdReset" style="width:100%;height:100%;color: #5F4B6F">保存</button></div>
+      <div class="logbox-error" style="display:none">您输入的用户名或密码有误，请重新输入！</div>
+    </div>
+  </div>
+</div>
+
+</body>

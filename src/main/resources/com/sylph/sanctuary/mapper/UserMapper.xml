@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sylph.sanctuary.mapper.UserMapper">
+    <resultMap id="ResultMap" type="com.sylph.sanctuary.model.User">
+        <id column="id" property="id"/>
+        <result column="username" property="username"/>
+        <result column="password" property="password"/>
+        <result column="email" property="email"/>
+        <result column="name" property="name"/>
+        <result column="address" property="address"/>
+        <result column="phone" property="phone"/>
+        <result column="type" property="type"/>
+        <result column="type_name" property="typeName"/>
+    </resultMap>
+
+    <insert id="insert" keyProperty="id" useGeneratedKeys="true">
+        insert into user (username, password, email, name, address, phone,type,type_name)
+        values (#{username}, #{password}, #{email}, #{name}, #{address}, #{phone},#{type}, #{typeName})
+    </insert>
+
+
+    <select id="login" resultMap="ResultMap">
+        select id, username, password, email, name, address, phone,type,type_name
+        from user where username=#{username} and password=#{password}
+    </select>
+
+    <select id="selectByUserName" resultMap="ResultMap">
+        select id, username, password, email, name, address, phone,type,type_name
+        from user where username=#{username}
+    </select>
+
+    <select id="getByUserName" resultMap="ResultMap">
+        select id, username, password, email, name, address, phone,type,type_name
+        from user
+        <where>
+            <if test="username !=null and username != '' and username !='undefined' ">
+                username like concat('%',#{username},'%')
+            </if>
+        </where>
+    </select>
+
+    <delete id="deleteById">
+        delete from user
+        where id = #{id}
+    </delete>
+
+    <select id="selectById" resultMap="ResultMap">
+        select id, username, password, email, name, address, phone,type,type_name
+        from user
+        where id = #{id}
+    </select>
+
+    <update id="updateById">
+        update user
+        set password=#{password}, email=#{email}, name=#{name}, address=#{address}, phone=#{phone}
+        where id = #{id}
+    </update>
+
+    <insert id="insertTeacher" keyProperty="id" useGeneratedKeys="true">
+        insert into user (username, password,email, name, address, phone, type, type_name)
+        values (#{username}, #{password},'null','null','null','null', 2, "心理老师")
+    </insert>
+
+    <update id="updateInfoById">
+        update user
+        set password=#{password}, email=#{email}, name=#{name}, address=#{address}, phone=#{phone}
+        where id = #{id}
+    </update>
+
+</mapper>

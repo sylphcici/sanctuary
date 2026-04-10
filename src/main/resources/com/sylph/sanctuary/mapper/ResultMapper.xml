@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sylph.sanctuary.mapper.ResultMapper">
+    <resultMap id="ResultMap" type="com.sylph.sanctuary.model.Result">
+        <id column="id" property="id"/>
+        <result column="test_result" property="testResult"/>
+        <result column="result_time" property="resultTime"/>
+        <result column="test_score" property="testScore"/>
+        <result column="user_op" property="userOp"/>
+    </resultMap>
+
+    <insert id="insert" keyProperty="id" useGeneratedKeys="true">
+        insert into result (test_result, test_score,result_time, user_op)
+        values (#{testResult}, #{testScore} ,#{resultTime}, #{userOp})
+    </insert>
+
+    <select id="selectByKeyWord" resultMap="ResultMap">
+        select id, test_result, test_score, result_time, user_op
+        from result
+        <where>
+            <if test="_parameter !=null and _parameter != '' and _parameter !='undefined' ">
+                user_op = #{keyWord1}
+            </if>
+        </where>
+    </select>
+
+    <select id="count" resultType="int">
+        select count(*)
+        from result
+    </select>
+
+    <select id="selectAll" resultMap="ResultMap">
+        select id, test_result, test_score, result_time, user_op
+        from result
+    </select>
+
+    <delete id="deleteById">
+        delete from result
+        where id = #{id}
+    </delete>
+
+</mapper>

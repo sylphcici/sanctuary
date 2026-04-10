@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sylph.sanctuary.mapper.TestMapper">
+    <resultMap id="ResultMap" type="com.sylph.sanctuary.model.Test">
+        <id column="id" property="id"/>
+        <result column="test_content" property="testContent"/>
+        <result column="refer_answer" property="referAnswer"/>
+        <result column="test_time" property="testTime"/>
+        <result column="user_op" property="userOp"/>
+    </resultMap>
+
+    <select id="selectAll" resultMap="ResultMap">
+        select id, test_content, refer_answer, test_time, user_op
+        from test
+    </select>
+
+    <select id="count" resultType="int">
+        select count(*) from test
+    </select>
+
+    <select id="selectByKeyWord" resultMap="ResultMap">
+        select id, test_content, refer_answer, test_time, user_op
+        from test
+        <where>
+            <if test="_parameter !=null and _parameter !='' and _parameter !='undefined' ">
+                id=#{keyword1}
+            </if>
+        </where>
+    </select>
+
+    <update id="updateById">
+        update test
+        set test_content = #{testContent},
+            refer_answer = #{referAnswer},
+            test_time = #{testTime},
+            user_op = #{userOp}
+        where id = #{id}
+    </update>
+
+
+</mapper>

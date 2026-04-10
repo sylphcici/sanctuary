@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sylph.sanctuary.mapper.ReplyMapper">
+    <resultMap id="ResultMap" type="com.sylph.sanctuary.model.Reply">
+        <id column="id" property="id" />
+        <result column="reply_content" property="replyContent" />
+        <result column="reply_time" property="replyTime" />
+        <result column="reply_user" property="replyUser" />
+    </resultMap>
+
+    <insert id="insert" keyProperty="id" useGeneratedKeys="true">
+        insert into reply (reply_content, reply_time, reply_user)
+        values (#{replyContent}, #{replyTime}, #{replyUser})
+    </insert>
+
+    <delete id="deleteById">
+        delete from reply
+        where id = #{id}
+    </delete>
+
+    <update id="updateById">
+        update reply
+        set reply_content = #{replyContent},
+            reply_time = #{replyTime},
+            reply_user = #{replyUser}
+        where id = #{id}
+    </update>
+
+
+</mapper>

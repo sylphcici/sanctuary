@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sylph.sanctuary.mapper.MessageMapper">
+    <resultMap id="ResultMap" type="com.sylph.sanctuary.model.Message">
+        <id column="id" property="id"/>
+        <result column="content" property="content"/>
+        <result column="message_time" property="messageTime"/>
+        <result column="message_user" property="messageUser"/>
+        <result column="status" property="status"/>
+        <!--关联映射-->
+        <association property="replyId" javaType="com.sylph.sanctuary.model.Reply">
+            <id  column="id" property="id"/>
+            <result  column="reply_content" property="replyContent"/>
+            <result  column="reply_time" property="replyTime"/>
+            <result  column="reply_user" property="replyUser"/>
+        </association>
+    </resultMap>
+
+    <select id="selectAll" resultMap="ResultMap">
+        select
+            message.id,
+            message.content,
+            message.message_time,
+            message.message_user,
+            reply.id as replyId,
+            message.status,
+            reply.reply_content,
+            reply.reply_time,
+            reply.reply_user
+        from
+            message
+        join reply on message.reply_id = reply.id
+        where message.message_user=#{username}
+        order by message.message_time desc
+    </select>
+
+    <insert id="insert" keyProperty="id" useGeneratedKeys="true">
+        insert into message (content, message_time, message_user, reply_id,status)
+        values (#{content}, #{messageTime}, #{messageUser}, #{replyId.id},#{status})
+    </insert>
+
+    <select id="selectByKeyWord" resultMap="ResultMap" parameterType="String">
+        select
+        message.id,
+        message.content,
+        message.message_time,
+        message.message_user,
+        reply.id as replyId,
+        message.status,
+        reply.reply_content,
+        reply.reply_time,
+        reply.reply_user
+        from
+        message
+        join reply on message.reply_id = reply.id
+        <where>
+            <if test="_parameter !=null and _parameter != '' and _parameter !='undefined' ">
+                message.message_user=#{keyword1}
+            </if>
+        </where>
+    </select>
+
+    <select id="selectById" resultMap="ResultMap">
+        select
+            message.id,
+            message.content,
+            message.message_time,
+            message.message_user,
+            reply.id as replyId,
+            message.status,
+            reply.reply_content,
+            reply.reply_time,
+            reply.reply_user
+        from
+            message
+                join reply on message.reply_id = reply.id
+        where message.id = #{id}
+    </select>
+
+    <select id="selectRById" resultType="java.lang.Integer">
+        select reply_id
+        from message
+        where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from message
+        where message.id = #{id}
+    </delete>
+
+    <update id="updateById">
+        update message
+        set content = #{content},
+            message_time = #{messageTime},
+            message_user = #{messageUser},
+            reply_id = #{replyId.id},
+            status =#{status}
+        where id = #{id}
+    </update>
+
+
+</mapper>

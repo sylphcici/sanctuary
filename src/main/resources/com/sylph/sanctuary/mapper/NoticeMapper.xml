@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sylph.sanctuary.mapper.NoticeMapper">
+    <resultMap id="ResultMap" type="com.sylph.sanctuary.model.Notice">
+        <id column="id" property="id"/>
+        <result column="title" property="title"/>
+        <result column="content" property="content"/>
+        <result column="create_time" property="createTime"/>
+        <result column="user_op" property="userOp"/>
+    </resultMap>
+
+    <select id="selectAllNotice" resultMap="ResultMap">
+        select id, title, content, create_time, user_op
+        from notice
+    </select>
+
+    <select id="selectById" resultMap="ResultMap">
+        select id, title, content, create_time, user_op
+        from notice
+        where id = #{id}
+    </select>
+
+    <select id="selectByKeyWord" resultMap="ResultMap">
+        select id, title, content, create_time, user_op
+        from notice
+        <where>
+            <if test="keyWord1 !=null and keyWord1 != '' and keyWord1 !='undefined' ">
+                title like concat('%',#{keyWord1},'%')
+            </if>
+            <if test="keyWord2 !=null and keyWord2 != '' and keyWord2 !='undefined' ">
+                and user_op like concat('%',#{keyWord2},'%')
+            </if>
+        </where>
+    </select>
+
+    <update id="updateById">
+        update notice
+        set title = #{title},
+            content = #{content},
+            create_time = #{createTime},
+            user_op = #{userOp}
+        where id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        delete from notice
+        where id = #{id}
+    </delete>
+
+    <insert id="insert" keyProperty="id" useGeneratedKeys="true">
+        insert into notice(title, content, create_time, user_op)
+        values(#{title}, #{content}, #{createTime}, #{userOp})
+    </insert>
+
+    <select id="selectIdMax" resultType="int">
+        select max(id) from notice
+    </select>
+
+</mapper>
